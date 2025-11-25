@@ -1,0 +1,11 @@
+SELECT 
+    phone_number,
+    COUNT(DISTINCT customer_id) AS total_accounts
+FROM 
+    customers
+GROUP BY 
+    phone_number
+HAVING 
+    COUNT(DISTINCT customer_id) > 1
+ORDER BY 
+    total_accounts DESC;
